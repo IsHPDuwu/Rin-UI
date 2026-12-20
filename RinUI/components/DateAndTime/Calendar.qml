@@ -1,6 +1,6 @@
 import QtQuick 2.15
-import QtQuick.Controls.Basic 2.15
-import QtQuick.Layouts 2.15
+import QtQuick.Controls 2.15
+import QtQuick.Layouts 1.15
 import QtQml 2.15
 import "../../themes"
 import "../../components"
@@ -624,7 +624,7 @@ Item {
                 radius: (width + height) / 2
                 // 现在 border 的颜色逻辑和原来的 color 逻辑相同
                 border.color: isSelected ? Theme.currentTheme.colors.primaryColor
-                               : inRange(date) ? Qt.alpha(Theme.currentTheme.colors.primaryColor, Theme.isDark() ? 0.12 : 0.18)
+                               : inRange(date) ? Utils.alpha(Theme.currentTheme.colors.primaryColor, Theme.isDark() ? 0.12 : 0.18)
                                : "transparent"
                 border.width: 1
                 color: isToday(date) ? Theme.currentTheme.colors.primaryColor
@@ -710,7 +710,7 @@ Item {
                 width: Math.min(parent.width, parent.height) - 2
                 height: Math.min(parent.width, parent.height) - 2
                 radius: (width + height) / 2
-                color: disabled ? Qt.alpha(Theme.currentTheme.colors.disabledColor, Theme.isDark() ? 0.1 : 0.06) : "transparent"
+                color: disabled ? Utils.alpha(Theme.currentTheme.colors.disabledColor, Theme.isDark() ? 0.1 : 0.06) : "transparent"
             }
             Rectangle {
                 anchors.centerIn: parent

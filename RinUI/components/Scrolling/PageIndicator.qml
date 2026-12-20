@@ -1,6 +1,6 @@
 import QtQuick 2.15
-import QtQuick.Controls.Basic 2.15
-import QtQuick.Layouts 2.15
+import QtQuick.Controls 2.15
+import QtQuick.Layouts 1.15
 import "../../themes"
 import "../../components"
 
@@ -94,34 +94,26 @@ PageIndicator {
         }
 
         property int size: {
-            if (pressed) {
+            if (tapHandler.pressed) {
                 return 4
             }
             if (hoverHandler.hovered) {
                 return 6
             }
-            if(index === control.currentIndex) {
+            if (index === control.currentIndex) {
                 return 6
             }
             return 4
         }
 
         opacity: control.enabled ? 1 : 0.5
-        // opacity: index === control.currentIndex ? 0.95 : pressed ? 0.7 : 0.45
-
-        required property int index
-
-        // Behavior on opacity {
-        //     OpacityAnimator {
-        //         duration: 100
-        //     }
-        // }
 
         HoverHandler {
             id: hoverHandler
         }
 
         TapHandler {
+            id: tapHandler
             enabled: control.interactive
             onTapped: control.currentIndex = index
         }

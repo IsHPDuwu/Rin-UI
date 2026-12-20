@@ -1,7 +1,7 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
-import QtQuick.Layouts 2.15
-import RinUI
+import QtQuick.Layouts 1.15
+import RinUI 1.0
 
 
 Frame {
@@ -12,21 +12,33 @@ Frame {
     property bool showDivider: true
     property alias actionIcon: actIcon
 
+    function _settingItems() {
+        var result = []
+        if (!parent || !parent.children)
+            return result
+        for (var i = 0; i < parent.children.length; i++) {
+            var item = parent.children[i]
+            if (item && item._isSettingItem)
+                result.push(item)
+        }
+        return result
+    }
+
     readonly property bool _roundsContentEdge: parent
         && parent.roundContentEdgeItems
-        && parent.children.filter(function(item) {
-            return item && item._isSettingItem
-        }).length > 0
-    readonly property bool _roundTop: _roundsContentEdge
-        && parent.directionUp
-        && parent.children.filter(function(item) {
-            return item && item._isSettingItem
-        })[0] === frame
-    readonly property bool _roundBottom: _roundsContentEdge
-        && !parent.directionUp
-        && parent.children.filter(function(item) {
-            return item && item._isSettingItem
-        }).slice(-1)[0] === frame
+        && _settingItems().length > 0
+    readonly property bool _roundTop: {
+        if (!_roundsContentEdge || !parent.directionUp)
+            return false
+        var items = _settingItems()
+        return items.length > 0 && items[0] === frame
+    }
+    readonly property bool _roundBottom: {
+        if (!_roundsContentEdge || parent.directionUp)
+            return false
+        var items = _settingItems()
+        return items.length > 0 && items[items.length - 1] === frame
+    }
     property bool _isSettingItem: true
 
     signal clicked()
@@ -124,7 +136,7 @@ Frame {
         Rectangle {
             Layout.fillWidth: true
             height: 1
-            color: Theme.currentTheme.isDark ? Qt.alpha("#000000", 0.25) : Theme.currentTheme.colors.controlBorderColor
+            color: Theme.currentTheme.isDark ? Utils.alpha("#000000", 0.25) : Theme.currentTheme.colors.controlBorderColor
             visible: frame.showDivider && !frame._roundBottom
         }
     }

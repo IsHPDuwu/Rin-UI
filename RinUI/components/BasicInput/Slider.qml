@@ -1,5 +1,5 @@
 import QtQuick 2.15
-import QtQuick.Controls.Basic
+import QtQuick.Controls 2.15
 import "../../themes"
 import "../../components"
 
@@ -13,15 +13,7 @@ Slider {
     property int ticksPadding: 4  // 刻度线间距
     property real trackHeight: 4
     // property bool showTooltip: true
-    readonly property SliderToolTip toolTip: SliderToolTip { }
-    property bool tickmarks: false
-    property real tickFrequency: 0  // 刻度线频率
-    property int maximumTickCount: 1000
-    readonly property real _tickStep: Math.max(tickFrequency > 0 ? tickFrequency : stepSize,
-        (to - from) / Math.max(1, maximumTickCount))
-    property color primaryColor: Theme.currentTheme.colors.primaryColor
-
-    component SliderToolTip: QtObject {
+    readonly property QtObject toolTip: QtObject {
         property bool visible: true
         property var text: {
             var step = root.stepSize > 0 ? root.stepSize : 0.01
@@ -31,6 +23,12 @@ Slider {
             return root.value.toFixed(digits)
         }
     }
+    property bool tickmarks: false
+    property real tickFrequency: 0  // 刻度线频率
+    property int maximumTickCount: 1000
+    readonly property real _tickStep: Math.max(tickFrequency > 0 ? tickFrequency : stepSize,
+        (to - from) / Math.max(1, maximumTickCount))
+    property color primaryColor: Theme.currentTheme.colors.primaryColor
 
     // notification of showTooltip
     // Component.onCompleted: {
@@ -132,10 +130,10 @@ Slider {
         // 动态调整手柄位置：根据 orientation 切换 x/y 轴逻辑
         x: root.orientation === Qt.Horizontal
            ? root.visualPosition * (root.width - width)  // 横向：x 受 visualPosition 控制
-           : (parent.width - width) / 2  // 竖向
+           : (parent ? (parent.width - width) / 2 : 0)  // 竖向
         y: root.orientation === Qt.Vertical
            ? (root.visualPosition) * (root.height - height)  // 竖向：y 受 visualPosition 控制
-           : (parent.height - height) / 2  // 横向
+           : (parent ? (parent.height - height) / 2 : 0)  // 横向
 
 
 
@@ -191,8 +189,8 @@ Slider {
             // 悬停
             scale: root.pressed ? 0.83 :
                 handle.hovered ? 1.16 : 1.0
-            color: root.pressed ? Qt.alpha(Theme.currentTheme.colors.primaryColor, 0.8) :
-                handle.hovered ? Qt.alpha(Theme.currentTheme.colors.primaryColor, 0.9) : Theme.currentTheme.colors.primaryColor
+            color: root.pressed ? Utils.alpha(Theme.currentTheme.colors.primaryColor, 0.8) :
+                handle.hovered ? Utils.alpha(Theme.currentTheme.colors.primaryColor, 0.9) : Theme.currentTheme.colors.primaryColor
 
             // 动画
             Behavior on color {

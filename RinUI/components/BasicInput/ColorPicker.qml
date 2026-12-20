@@ -1,6 +1,6 @@
-import QtQuick
-import QtQuick.Layouts
-import Qt5Compat.GraphicalEffects
+import QtQuick 2.15
+import QtQuick.Layouts 1.15
+import QtGraphicalEffects 1.15
 import "../../themes"
 import "../../components"
 
@@ -375,7 +375,7 @@ ColumnLayout {
 
                 onTextEdited: {
                     if (text.length === 6 || text.length === 8) {
-                        var tempColor = Qt.color("#" + text)
+                        var tempColor = Utils.color("#" + text)
                         if (tempColor.toString() !== "#000000" || text.startsWith("000000")) {
                             root.color = tempColor
                         }

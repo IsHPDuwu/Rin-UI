@@ -1,6 +1,6 @@
 import QtQuick 2.15
-import QtQuick.Layouts 2.15
-import QtQuick.Controls.Basic 2.15
+import QtQuick.Layouts 1.15
+import QtQuick.Controls 2.15
 import "../../themes"
 import "../../components"
 
@@ -69,7 +69,7 @@ Button {
         id: pickerPopup
         padding: 0
         width: cal.implicitWidth
-        height: Math.min(cal.implicitHeight, Math.max(0, Overlay.overlay.height - 16))
+        height: Math.min(cal.implicitHeight, Math.max(0, (Overlay.overlay ? Overlay.overlay.height : cal.implicitHeight + 16) - 16))
 
         onVisibleChanged: {
             if (visible) {

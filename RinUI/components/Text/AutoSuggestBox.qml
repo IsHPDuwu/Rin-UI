@@ -61,7 +61,7 @@ TextField {
         y: input.height
         implicitWidth: 100
         implicitHeight: Math.min(filteredModel.contentHeight + 6, maximumMenuHeight)
-        height: Math.min(implicitHeight, Math.max(0, Overlay.overlay.height - 16))
+        height: Math.min(implicitHeight, Math.max(0, (Overlay.overlay ? Overlay.overlay.height : 400) - 16))
         padding: 0
 
 
@@ -88,27 +88,21 @@ TextField {
                 }
             }
         }
-
-        Keys.onPressed: {
-            if (!suggestionsPopup.visible) return
-
-            if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
-                event.accepted = true
-                if (filteredModel.currentIndex >= 0 && filteredModel.currentIndex < filteredModel.count) {
-                    let selected = filteredModel.model[filteredModel.currentIndex]
-                    text = selected
-                    suggestionsPopup.close()
-                    suggestionChosen(selected)
-                    accepted()
-                }
-            }
-        }
     }
 
     Keys.onPressed: {
         if (!suggestionsPopup.visible) return
 
-        if (event.key === Qt.Key_Down) {
+        if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
+            if (filteredModel.currentIndex >= 0 && filteredModel.currentIndex < filteredModel.count) {
+                event.accepted = true
+                let selected = filteredModel.model[filteredModel.currentIndex]
+                text = selected
+                suggestionsPopup.close()
+                suggestionChosen(selected)
+                accepted()
+            }
+        } else if (event.key === Qt.Key_Down) {
             event.accepted = true
             if (filteredModel.count > 0) {
                 filteredModel.currentIndex = Math.min(filteredModel.currentIndex + 1, filteredModel.count - 1)

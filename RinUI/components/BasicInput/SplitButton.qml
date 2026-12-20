@@ -1,5 +1,5 @@
 import QtQuick 2.15
-import QtQuick.Controls.Basic 2.15
+import QtQuick.Controls 2.15
 import "../../themes"
 import "../../components"
 
@@ -79,10 +79,11 @@ Button {
                 }
             }
 
-            background: Rectangle {
+            background: RoundedRectangle {
                 anchors.fill: parent
                 color: primaryButton.hovered ? primaryButton.hoverColor
                                              : primaryButton.backgroundColor
+                radius: 0
                 topLeftRadius: Theme.currentTheme.appearance.buttonRadius
                 bottomLeftRadius: Theme.currentTheme.appearance.buttonRadius
 
@@ -154,10 +155,11 @@ Button {
                 root.openFlyout()
             }
 
-            background: Rectangle {
+            background: RoundedRectangle {
                 anchors.fill: parent
                 color: dropdownButton.hovered ? dropdownButton.hoverColor
                                               : dropdownButton.backgroundColor
+                radius: 0
                 topRightRadius: Theme.currentTheme.appearance.buttonRadius
                 bottomRightRadius: Theme.currentTheme.appearance.buttonRadius
 
