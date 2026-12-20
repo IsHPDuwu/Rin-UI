@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 from typing import Union
 
-from PySide6.QtCore import (
+from PySide2.QtCore import (
     QCoreApplication,
     QObject,
     QStandardPaths,
@@ -11,10 +11,10 @@ from PySide6.QtCore import (
     QUrl,
     Slot,
 )
-from PySide6.QtGui import QColor, QIcon
-from PySide6.QtQml import QQmlApplicationEngine
-from PySide6.QtQuick import QQuickWindow
-from PySide6.QtWidgets import QApplication
+from PySide2.QtGui import QColor, QIcon
+from PySide2.QtQml import QQmlApplicationEngine, QQmlComponent
+from PySide2.QtQuick import QQuickWindow
+from PySide2.QtWidgets import QApplication
 
 from .config import RINUI_PATH, BackdropEffect, Theme, init_config, is_windows
 from .logger import logger
@@ -27,14 +27,17 @@ _dll_directory_handles = []
 
 
 def _register_windows_qt_dll_directory() -> None:
-    """Make PySide6's Qt DLLs discoverable for QML plugins on Windows."""
+    """Make PySide2's Qt DLLs discoverable for QML plugins on Windows."""
     if not sys.platform.startswith("win") or not hasattr(os, "add_dll_directory"):
         return
     try:
-        import PySide6
+        import PySide2
 
-        pyside_dir = Path(PySide6.__file__).resolve().parent
+        pyside_dir = Path(PySide2.__file__).resolve().parent
         _dll_directory_handles.append(os.add_dll_directory(str(pyside_dir)))
+        qt_bin_dir = pyside_dir / "Qt" / "bin"
+        if qt_bin_dir.is_dir():
+            _dll_directory_handles.append(os.add_dll_directory(str(qt_bin_dir)))
     except OSError:
         pass
 
@@ -100,7 +103,8 @@ class RinUIWindow:
         self._qml_warnings = []
         self.shared_engine = shared_engine
         self.engine = _get_shared_engine() if shared_engine else QQmlApplicationEngine()
-        self.engine.warnings.connect(self._on_qml_warnings)
+        # Note: Do not connect QQmlEngine.warnings directly in PySide2 5.15,
+        # as Shiboken2 can deadlock on QList<QQmlError> emission during engine.load().
         self.theme_manager = ThemeManager()
         self.win_event_filter = None
         self.win_event_manager = None
@@ -155,26 +159,37 @@ class RinUIWindow:
         self.qml_path = Path(qml_path)
 
         if self.qml_path.exists():
+            rinui_path_str = str(RINUI_PATH)
             if self.shared_engine:
                 import_paths = self.engine.importPathList()
-                if str(RINUI_PATH) not in import_paths:
-                    self.engine.addImportPath(RINUI_PATH)
+                if rinui_path_str not in import_paths:
+                    self.engine.addImportPath(rinui_path_str)
             else:
-                self.engine.addImportPath(RINUI_PATH)
+                self.engine.addImportPath(rinui_path_str)
         else:
-            msg = f"Cannot find RinUI module: {RINUI_PATH}"
+            msg = f"Cannot find QML file: {self.qml_path}"
             raise FileNotFoundError(msg)
 
         # Existing RinUI users may configure context properties on the engine
         # root context before calling load(), so keep the engine.load contract.
         self.engine.rootContext().setContextProperty("ThemeManager", self.theme_manager)
+        qml_url = QUrl.fromLocalFile(str(self.qml_path.resolve()))
         try:
-            self.engine.load(self.qml_path)
+            self.engine.load(qml_url)
         except Exception as e:
             logger.exception("Cannot load QML file: %s", e)
 
         root_objects = self.engine.rootObjects()
         if len(root_objects) <= self._loaded_root_count:
+            # Inspect component errors after load failure without holding GIL callbacks during load()
+            try:
+                probe = QQmlComponent(self.engine, qml_url)
+                for err in probe.errors():
+                    text = err.toString() if hasattr(err, "toString") else str(err)
+                    logger.warning("QML: %s", text)
+                    self._qml_warnings.append(text)
+            except Exception:
+                pass
             msg = f"Error loading QML file: {self.qml_path}"
             _write_qml_failure(self.qml_path, self._qml_warnings, msg)
             raise RuntimeError(msg)
@@ -199,11 +214,12 @@ class RinUIWindow:
     @Slot(list)
     def _on_qml_warnings(self, warnings: list) -> None:
         for warning in warnings:
-            logger.warning("QML: %s", warning)
-            self._qml_warnings.append(str(warning))
+            text = warning.toString() if hasattr(warning, "toString") else str(warning)
+            logger.warning("QML: %s", text)
+            self._qml_warnings.append(text)
             del self._qml_warnings[:-100]
             if os.environ.get("RINUI_QML_LOG"):
-                _write_qml_log(f"[qml-warning] {warning}")
+                _write_qml_log(f"[qml-warning] {text}")
 
     def _window_handle_setup(self) -> None:
         """
@@ -247,9 +263,11 @@ class RinUIWindow:
                     return
                 w.setColor(transparent)
 
-            window.beforeFrameBegin.connect(enforce_transparent_clear)
+            if hasattr(window, "beforeFrameBegin"):
+                window.beforeFrameBegin.connect(enforce_transparent_clear)
             window.beforeRendering.connect(enforce_transparent_clear)
-            window.beforeRenderPassRecording.connect(enforce_transparent_clear)
+            if hasattr(window, "beforeRenderPassRecording"):
+                window.beforeRenderPassRecording.connect(enforce_transparent_clear)
             window.setProperty("_rinuiTransparentRenderClearInstalled", True)
 
     def _setup_macos_native_window(self) -> None:
@@ -423,11 +441,6 @@ class RinUIWindow:
             return
         self._released = True
 
-        try:
-            self.engine.warnings.disconnect(self._on_qml_warnings)
-        except (RuntimeError, TypeError):
-            pass
-
         app_instance = QCoreApplication.instance()
         if app_instance is not None and self.win_event_filter is not None:
             try:
@@ -519,4 +532,4 @@ if __name__ == "__main__":
     # 新用法，应该更规范了捏
     app = QApplication(sys.argv)
     example = RinUIWindow("../../examples/gallery.qml")
-    sys.exit(app.exec())
+    sys.exit(app.exec_())

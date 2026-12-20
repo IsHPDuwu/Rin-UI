@@ -1,8 +1,10 @@
+from __future__ import annotations
+
 import ctypes
 from ctypes import wintypes
 
-from PySide6.QtCore import QAbstractNativeEventFilter, QByteArray, QTimer
-from PySide6.QtQuick import QQuickWindow
+from PySide2.QtCore import QAbstractNativeEventFilter, QByteArray, QTimer
+from PySide2.QtQuick import QQuickWindow
 from win32api import MonitorFromWindow
 from win32com.shell.shellcon import ABS_AUTOHIDE, ABM_GETSTATE, ABM_GETTASKBARPOS
 from win32con import MONITOR_DEFAULTTONEAREST, MONITOR_DEFAULTTOPRIMARY

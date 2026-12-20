@@ -2,7 +2,7 @@ import ctypes
 import time
 from ctypes import wintypes
 
-from PySide6.QtCore import QPointF, Qt
+from PySide2.QtCore import QPointF, Qt
 
 from RinUI.core.windows.winapi import MONITORINFO, MONITOR_DEFAULTTONEAREST, user32
 

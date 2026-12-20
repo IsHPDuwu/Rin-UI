@@ -2,8 +2,8 @@ import ctypes
 import platform
 
 import win32con
-from PySide6.QtCore import QObject, QTimer, Slot
-from PySide6.QtQuick import QQuickWindow
+from PySide2.QtCore import QObject, QTimer, Slot
+from PySide2.QtQuick import QQuickWindow
 from win32gui import ReleaseCapture
 
 from RinUI.core.config import is_windows

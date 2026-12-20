@@ -4,7 +4,7 @@ import sys
 import threading
 
 import darkdetect
-from PySide6.QtCore import QObject, QThread, Signal, Slot
+from PySide2.QtCore import QObject, QThread, Signal, Slot
 
 from .config import (
     DEFAULT_CONFIG,

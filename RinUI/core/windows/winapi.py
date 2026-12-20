@@ -2,8 +2,8 @@ import ctypes
 from ctypes import wintypes
 
 import win32con
-from PySide6.QtGui import QGuiApplication
-from PySide6.QtQuick import QQuickWindow
+from PySide2.QtGui import QGuiApplication
+from PySide2.QtQuick import QQuickWindow
 from win32api import GetSystemMetrics
 from win32con import MONITOR_DEFAULTTONEAREST, SW_MAXIMIZE
 from win32gui import GetWindowPlacement

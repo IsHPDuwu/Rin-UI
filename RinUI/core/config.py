@@ -8,7 +8,7 @@ from copy import deepcopy
 from enum import Enum
 from pathlib import Path
 
-from PySide6.QtCore import QStandardPaths
+from PySide2.QtCore import QStandardPaths
 
 from .logger import logger
 
