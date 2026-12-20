@@ -1,6 +1,8 @@
 module RinUI.AdvancedComponents
 
 Base 1.0 Base.qml
+RoundedRectangle 1.0 RoundedRectangle.qml
+RectangularShadow 1.0 RectangularShadow.qml
 Shadow 1.0 Shadow.qml
 AcrylicBrush 1.0 Styles/AcrylicBrush.qml
 FocusIndicator 1.0 FocusIndicator.qml
