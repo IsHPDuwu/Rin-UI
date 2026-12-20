@@ -2,7 +2,6 @@ pragma Singleton
 import QtQuick 2.15
 import QtQuick.Window 2.15
 import "../assets/fonts/FluentSystemIcons-Index.js" as Icons
-import "../themes"
 import "../utils"
 
 QtObject {
@@ -36,6 +35,22 @@ QtObject {
 
     function loadFontIconIndex() {
         Qt.include(fontIconIndexSource);
+    }
+
+    function color(value) {
+        if (value === null || value === undefined)
+            return undefined
+        if (typeof value === "object" && value.r !== undefined)
+            return value
+        var parsed = Qt.lighter(value, 1.0)
+        return parsed !== null ? parsed : undefined
+    }
+
+    function alpha(colorValue, alphaValue) {
+        var c = color(colorValue)
+        if (!c)
+            return Qt.rgba(0, 0, 0, 0)
+        return Qt.rgba(c.r, c.g, c.b, Math.max(0, Math.min(1, alphaValue)))
     }
 
     // @deprecated 请勿用于布局或字号。Qt Quick 尺寸已是逻辑像素，再乘 dpr 会双重缩放。

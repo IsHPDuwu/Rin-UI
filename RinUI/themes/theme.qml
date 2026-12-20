@@ -87,7 +87,7 @@ Item {
         if (typeof hex !== "string" || hex.length < 6)
             return "transparent"
 
-        let color = Qt.color(hex)
+        let color = Utils.color(hex)
         if (color === undefined)
             return "transparent"
 

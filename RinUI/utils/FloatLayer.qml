@@ -1,6 +1,6 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
-import QtQuick.Layouts 2.15
+import QtQuick.Layouts 1.15
 import "../components"
 
 
@@ -77,10 +77,10 @@ Item {
             var infoContainer = infoBarComponent.createObject(determinePosition(position), {
                 title: title || "",
                 text: text || "",
-                severity: severity ?? Severity.Info,
+                severity: severity !== undefined && severity !== null ? severity : Severity.Info,
                 position: position || Position.Top,
-                timeout: timeout ?? 1500,
-                closable: closable ?? true
+                timeout: timeout !== undefined && timeout !== null ? timeout : 1500,
+                closable: closable !== undefined && closable !== null ? closable : true
             });
 
             // return infoContainer;

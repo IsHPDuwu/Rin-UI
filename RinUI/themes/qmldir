@@ -2,8 +2,8 @@ module RinUI.themes
 
 singleton Theme 1.0 theme.qml
 singleton Utils 1.0 utils.qml
-singleton Colors Colors.qml
-singleton Appearance Appearance.qml
+singleton Colors 1.0 Colors.qml
+singleton Appearance 1.0 Appearance.qml
 
 
 Light 1.0 light.qml

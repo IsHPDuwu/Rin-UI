@@ -1,6 +1,5 @@
 
 import QtQuick 2.15
-import "../themes"
 
 QtObject {
     property string name: "Dark"
@@ -9,70 +8,70 @@ QtObject {
     // Colors //
     property QtObject colors: QtObject {
         // Controls
-        property color controlColor: Qt.alpha("#ffffff", 0.0605)
-        property color controlSecondaryColor: Qt.alpha("#ffffff", 0.0837)
-        property color controlTertiaryColor: Qt.alpha("#ffffff", 0.0419)
-        property color controlQuaternaryColor: Qt.alpha("#ffffff", 0.0698)
-        property color controlStrongColor: Qt.alpha("#ffffff", 0.5442)
-        property color controlInputActiveColor: Qt.alpha("#1E1E1E", 0.7)
+        property color controlColor: Utils.alpha("#ffffff", 0.0605)
+        property color controlSecondaryColor: Utils.alpha("#ffffff", 0.0837)
+        property color controlTertiaryColor: Utils.alpha("#ffffff", 0.0419)
+        property color controlQuaternaryColor: Utils.alpha("#ffffff", 0.0698)
+        property color controlStrongColor: Utils.alpha("#ffffff", 0.5442)
+        property color controlInputActiveColor: Utils.alpha("#1E1E1E", 0.7)
 
-        property color controlAltSecondaryColor: Qt.alpha("#000000", 0.1)
-        property color controlAltTertiaryColor: Qt.alpha("#ffffff", 0.0419)
-        property color controlAltQuaternaryColor: Qt.alpha("#ffffff", 0.0698)
+        property color controlAltSecondaryColor: Utils.alpha("#000000", 0.1)
+        property color controlAltTertiaryColor: Utils.alpha("#ffffff", 0.0419)
+        property color controlAltQuaternaryColor: Utils.alpha("#ffffff", 0.0698)
 
-        property color controlFillColor: Qt.alpha("#ffffff", 0.0605)
-        property color controlFillSecondaryColor: Qt.alpha("#ffffff", 0.0837)
-        property color controlFillTertiaryColor: Qt.alpha("#ffffff", 0.0326)
-        property color controlFillQuaternaryColor: Qt.alpha("#ffffff", 0.0605)
+        property color controlFillColor: Utils.alpha("#ffffff", 0.0605)
+        property color controlFillSecondaryColor: Utils.alpha("#ffffff", 0.0837)
+        property color controlFillTertiaryColor: Utils.alpha("#ffffff", 0.0326)
+        property color controlFillQuaternaryColor: Utils.alpha("#ffffff", 0.0605)
 
-        property color controlBorderColor: Qt.alpha("#FFFFFF", 0.09)
-        property color controlBottomBorderColor: Qt.alpha("#000000", 0.07)
-        property color controlBorderStrongColor: Qt.alpha("#ffffff", 0.6047)
-        property color controlBorderAccentColor: Qt.alpha("#ffffff", 0.08)
-        property color controlBorderAccentSecondaryColor: Qt.alpha("#000000", 0.14)
-        property color controlBorderAccentTertiaryColor: Qt.alpha("#000000", 0.2169)
-        property color controlBorderAccentDisabledColor: Qt.alpha("#000000", 0.20)
-        property color textControlBorderColor: Qt.alpha("#FFFFFF", 0.14)
+        property color controlBorderColor: Utils.alpha("#FFFFFF", 0.09)
+        property color controlBottomBorderColor: Utils.alpha("#000000", 0.07)
+        property color controlBorderStrongColor: Utils.alpha("#ffffff", 0.6047)
+        property color controlBorderAccentColor: Utils.alpha("#ffffff", 0.08)
+        property color controlBorderAccentSecondaryColor: Utils.alpha("#000000", 0.14)
+        property color controlBorderAccentTertiaryColor: Utils.alpha("#000000", 0.2169)
+        property color controlBorderAccentDisabledColor: Utils.alpha("#000000", 0.20)
+        property color textControlBorderColor: Utils.alpha("#FFFFFF", 0.14)
         property color textControlBorderFocusedColor: Utils.primaryColor
-        property color flyoutBorderColor: Qt.alpha("#000000", 0.2)
+        property color flyoutBorderColor: Utils.alpha("#000000", 0.2)
 
         property color controlSolidColor: "#454545"
-        property color dividerBorderColor: Qt.alpha("#ffffff", 0.0837)
+        property color dividerBorderColor: Utils.alpha("#ffffff", 0.0837)
         // Accessibility
         property color focusBorderOuter: "#ffffff"
-        property color focusBorderInner: Qt.alpha("#000000", 0.7)
+        property color focusBorderInner: Utils.alpha("#000000", 0.7)
 
         // Card
-        property color cardColor: Qt.alpha("#ffffff", 0.0512)
-        property color cardSecondaryColor: Qt.alpha("#ffffff", 0.0326)
-        property color cardTertiaryColor: Qt.alpha("#ffffff", 0.0698)
-        property color cardBorderColor: Qt.alpha("#000000", 0.1)
+        property color cardColor: Utils.alpha("#ffffff", 0.0512)
+        property color cardSecondaryColor: Utils.alpha("#ffffff", 0.0326)
+        property color cardTertiaryColor: Utils.alpha("#ffffff", 0.0698)
+        property color cardBorderColor: Utils.alpha("#000000", 0.1)
 
         // Background
         property color backgroundColor: "#202020"
-        property color windowBorderColor: Qt.alpha("#757575", 0.0698)
+        property color windowBorderColor: Utils.alpha("#757575", 0.0698)
         property color backgroundAcrylicColor: "#2c2c2c"
-        property color backgroundSmokeColor: Qt.alpha("#000000", 0.3)
+        property color backgroundSmokeColor: Utils.alpha("#000000", 0.3)
 
         property color subtleColor: "transparent"
-        property color subtleSecondaryColor: Qt.alpha("#ffffff", 0.0605)
-        property color subtleTertiaryColor: Qt.alpha("#ffffff", 0.0419)
+        property color subtleSecondaryColor: Utils.alpha("#ffffff", 0.0605)
+        property color subtleTertiaryColor: Utils.alpha("#ffffff", 0.0419)
         property color captionCloseColor: "#c42b1c"
         property color captionCloseTextColor: "#ffffff"
 
         // Layer
-        property color layerColor: Qt.alpha("#3A3A3A", 0.3)
+        property color layerColor: Utils.alpha("#3A3A3A", 0.3)
 
         // Text
         property color textColor: "#ffffff"
-        property color textSecondaryColor: Qt.alpha("#ffffff", 0.6047)
-        property color textTertialyColor: Qt.alpha("#ffffff", 0.5442)
-        property color textDisabledColor: Qt.alpha("#ffffff", 0.3628)
+        property color textSecondaryColor: Utils.alpha("#ffffff", 0.6047)
+        property color textTertialyColor: Utils.alpha("#ffffff", 0.5442)
+        property color textDisabledColor: Utils.alpha("#ffffff", 0.3628)
         property color textAccentColor: primaryColor
         property color textOnAccentColor: "#000000"
         property color textSelectedColor: "#000000"
 
-        property color primaryColor: Qt.color(Utils.primaryColor).lighter(1.6).darker(1.2)
+        property color primaryColor: Qt.darker(Qt.lighter(Utils.primaryColor, 1.6), 1.2)
         property color disabledColor: "#ffffff"
 
         // System Colors
@@ -117,7 +116,7 @@ QtObject {
             "offsetY": 32
         },
         "tooltip": {
-            "color": Qt.alpha("#000000", 0.14),
+            "color": Utils.alpha("#000000", 0.14),
             "blur": 8,
             "offsetY": 4
         },
@@ -127,7 +126,7 @@ QtObject {
             "offsetY": 2
         },
         "flyout": {
-            "color": Qt.alpha("#000000", 0.14),
+            "color": Utils.alpha("#000000", 0.14),
             "blur": 24,
             "offsetY": 8
         },
