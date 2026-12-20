@@ -1,6 +1,6 @@
 import QtQuick 2.15
-import QtQuick.Effects
-import Qt5Compat.GraphicalEffects
+import QtQuick.Window 2.15
+import QtGraphicalEffects 1.15
 import "../../themes"
 
 Item {
@@ -103,7 +103,10 @@ Item {
     }
 
     function _rgba(colorValue) {
-        var c = Qt.color(colorValue)
+        var c = Utils.color(colorValue)
+        if (!c) {
+            return { r: 0, g: 0, b: 0, a: 0 }
+        }
         return {
             r: _clamp(c.r, 0, 1),
             g: _clamp(c.g, 0, 1),
@@ -292,22 +295,28 @@ Item {
         layer.smooth: true
     }
 
-    MultiEffect {
-        id: blurLayer
+    FastBlur {
+        id: blurEffect
         anchors.fill: parent
         source: sourceTexture
-        blurEnabled: !root.usingFallback
-        blur: 1
-        blurMax: root.blur
-        blurMultiplier: root.blurMultiplier
-        autoPaddingEnabled: false
-        maskEnabled: root.clipToRadius
+        radius: !root.usingFallback ? root.blur : 0
+        transparentBorder: false
+        visible: false
+    }
+
+    HueSaturation {
+        id: saturatedBlur
+        anchors.fill: parent
+        source: blurEffect
+        saturation: 0.25
+        visible: false
+    }
+
+    OpacityMask {
+        id: blurLayer
+        anchors.fill: parent
+        source: saturatedBlur
         maskSource: maskShape
-        maskThresholdMin: 0.5
-        maskSpreadAtMin: 0.02
-        saturation: 1.25
-        contrast: 0
-        brightness: 0
         visible: !root.usingFallback
         layer.enabled: true
         layer.smooth: true
@@ -324,12 +333,12 @@ Item {
         mipmap: true
     }
 
-    MultiEffect {
+    HueSaturation {
         id: desaturateLayer
         anchors.fill: parent
         source: blurredTexture
-        saturation: 0
-        brightness: root.tintLuminosityOpacity >= 0 ? root.tintLuminosityOpacity * 0.12 : 0
+        saturation: -1.0
+        lightness: root.tintLuminosityOpacity >= 0 ? root.tintLuminosityOpacity * 0.12 : 0
         visible: false
         layer.enabled: true
         layer.smooth: true
