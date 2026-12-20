@@ -1,8 +1,9 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
-import QtQuick.Layouts 2.15
-import Qt.labs.qmlmodels  // model
-import RinUI
+import QtQuick.Layouts 1.15
+import Qt.labs.qmlmodels 1.0  // model
+import RinUI 1.0
+import RinUI 1.0 as Rin
 import "../../components"
 
 
@@ -102,9 +103,9 @@ ControlPage {
                         // columnDividers: true
 
                         model: studentsModel
-                        selectionMode: selectionModeComboBox.model.get(selectionModeComboBox.currentIndex).value
-                        selectionBehavior: selectionBehaviorComboBox.model.get(selectionBehaviorComboBox.currentIndex).value
-                        editTriggers: editTriggerComboBox.model.get(editTriggerComboBox.currentIndex).value
+                        selectionMode: selectionModeComboBox.model[selectionModeComboBox.currentIndex].value
+                        selectionBehavior: selectionBehaviorComboBox.model[selectionBehaviorComboBox.currentIndex].value
+                        editTriggers: editTriggerComboBox.model[editTriggerComboBox.currentIndex].value
                         enabled: !tableViewCheckBox.checked
                     }
                 }
@@ -131,12 +132,11 @@ ControlPage {
                 },
                 ComboBox {
                     id: selectionBehaviorComboBox
-                    model: ListModel {
-                        ListElement { text: "SelectionDisabled"; value: TableView.SelectionDisabled }
-                        ListElement { text: "SelectCells"; value: TableView.SelectCells }
-                        ListElement { text: "SelectRows"; value: TableView.SelectRows }
-                        // ListElement { text: "SelectColumns"; value: TableView.SelectColumns }
-                    }
+                    model: [
+                        { text: "SelectionDisabled", value: Rin.TableView.SelectionDisabled },
+                        { text: "SelectCells", value: Rin.TableView.SelectCells },
+                        { text: "SelectRows", value: Rin.TableView.SelectRows }
+                    ]
                     textRole: "text"
                     currentIndex: 2
                 },
@@ -145,11 +145,11 @@ ControlPage {
                 },
                 ComboBox {
                     id: selectionModeComboBox
-                    model: ListModel {
-                        ListElement { text: "SingleSelection"; value: TableView.SingleSelection }
-                        ListElement { text: "ContiguousSelection"; value: TableView.ContiguousSelection }
-                        ListElement { text: "ExtendedSelection"; value: TableView.ExtendedSelection }
-                    }
+                    model: [
+                        { text: "SingleSelection", value: Rin.TableView.SingleSelection },
+                        { text: "ContiguousSelection", value: Rin.TableView.ContiguousSelection },
+                        { text: "ExtendedSelection", value: Rin.TableView.ExtendedSelection }
+                    ]
                     textRole: "text"
                     currentIndex: 2
                 },
@@ -158,13 +158,13 @@ ControlPage {
                 },
                 ComboBox {
                     id: editTriggerComboBox
-                    model: ListModel {
-                        ListElement { text: "NoEditTriggers"; value: TableView.NoEditTriggers }
-                        ListElement { text: "SingleTapped"; value: TableView.SingleTapped }
-                        ListElement { text: "DoubleTapped"; value: TableView.DoubleTapped }
-                        ListElement { text: "EditKeyPressed"; value: TableView.EditKeyPressed }
-                        ListElement { text: "AnyKeyPressed"; value: TableView.AnyKeyPressed }
-                    }
+                    model: [
+                        { text: "NoEditTriggers", value: Rin.TableView.NoEditTriggers },
+                        { text: "SingleTapped", value: Rin.TableView.SingleTapped },
+                        { text: "DoubleTapped", value: Rin.TableView.DoubleTapped },
+                        { text: "EditKeyPressed", value: Rin.TableView.EditKeyPressed },
+                        { text: "AnyKeyPressed", value: Rin.TableView.AnyKeyPressed }
+                    ]
                     textRole: "text"
                     currentIndex: 2
                 }

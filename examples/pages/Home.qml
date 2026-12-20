@@ -1,9 +1,9 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
-import QtQuick.Layouts 2.15
+import QtQuick.Layouts 1.15
 import QtQuick.Window 2.15
-import Qt5Compat.GraphicalEffects  // 图形库
-import RinUI
+import QtGraphicalEffects 1.15  // 图形库
+import RinUI 1.0
 import "../assets"
 import "../components"
 
@@ -74,7 +74,7 @@ FluentPage {
             Text {
                 color: "#fff"
                 font.pixelSize: 18
-                font.weight: 600
+                font.weight: Font.DemiBold
                 text: qsTr("A Fluent Design-like UI library for Qt Quick")
             }
 

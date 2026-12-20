@@ -4,9 +4,9 @@ from datetime import datetime
 from pathlib import Path
 
 from config import cfg, init_app_config
-from PySide6.QtCore import QLocale, QObject, Qt, QTranslator, Signal, Slot
-from PySide6.QtGui import QGuiApplication
-from PySide6.QtWidgets import QApplication
+from PySide2.QtCore import QCoreApplication, QLocale, QObject, Qt, QTranslator, Signal, Slot
+from PySide2.QtGui import QGuiApplication
+from PySide2.QtWidgets import QApplication
 
 import RinUI
 from RinUI import RinUITranslator, RinUIWindow, __version__, configure_logging, get_logger
@@ -137,9 +137,14 @@ if __name__ == "__main__":
     if log_level:
         configure_logging(log_level, os.environ.get("RINUI_LOG_FILE"))
     logger.debug("RinUI loaded from %s", RinUI.__file__)
-    QGuiApplication.setHighDpiScaleFactorRoundingPolicy(
-        Qt.HighDpiScaleFactorRoundingPolicy.PassThrough
-    )
+    if hasattr(Qt, "AA_EnableHighDpiScaling"):
+        QCoreApplication.setAttribute(Qt.AA_EnableHighDpiScaling, True)
+    if hasattr(Qt, "AA_UseHighDpiPixmaps"):
+        QCoreApplication.setAttribute(Qt.AA_UseHighDpiPixmaps, True)
+    if hasattr(Qt, "HighDpiScaleFactorRoundingPolicy"):
+        QGuiApplication.setHighDpiScaleFactorRoundingPolicy(
+            Qt.HighDpiScaleFactorRoundingPolicy.PassThrough
+        )
     app = QApplication(sys.argv)
     app.setOrganizationName("RinUI")
     app.setApplicationName("Gallery")
@@ -157,7 +162,7 @@ if __name__ == "__main__":
     gallery = Gallery()
 
     app.aboutToQuit.connect(cfg.save_config)
-    app.exec()
+    app.exec_()
     # app = QGuiApplication([])
 
     # 创建 QML 引擎

@@ -1,8 +1,8 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
-import QtQuick.Layouts 2.15
+import QtQuick.Layouts 1.15
 import "./assets/"
-import RinUI
+import RinUI 1.0
 
 FluentWindow {
     id: window

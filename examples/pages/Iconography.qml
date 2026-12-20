@@ -1,7 +1,7 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
-import QtQuick.Layouts 2.15
-import RinUI
+import QtQuick.Layouts 1.15
+import RinUI 1.0
 import "../components"
 
 ControlPage {
