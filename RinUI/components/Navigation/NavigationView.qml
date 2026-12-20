@@ -1,6 +1,6 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15
-import QtQuick.Layouts 2.15
+import QtQuick.Layouts 1.15
 import QtQuick.Window 2.15
 import "../../themes"
 import "../../animations"
@@ -106,7 +106,7 @@ RowLayout {
             }
         }
 
-        Rectangle {
+        RoundedRectangle {
             id: appLayer
             width: contentArea.flushToFrame
                    ? parent.width + Utils.windowDragArea - 1 : parent.width
@@ -118,7 +118,7 @@ RowLayout {
             topLeftRadius: contentArea.contentCornerRadius
             bottomRightRadius: contentArea.bottomRightCornerRadius
 
-            Rectangle {
+            RoundedRectangle {
                 anchors.fill: parent
                 anchors.leftMargin: 1
                 anchors.topMargin: 1

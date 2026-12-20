@@ -1,8 +1,7 @@
 import QtQuick 2.15
-import QtQuick.Effects
-import QtQuick.Controls.Basic 2.15 as QQC2
-import QtQuick.Layouts 2.15
-import Qt5Compat.GraphicalEffects
+import QtQuick.Controls 2.15 as QQC2
+import QtQuick.Layouts 1.15
+import QtGraphicalEffects 1.15
 import "../../themes"
 import "../../components"
 import "PopupPositioner.js" as PopupPositioner

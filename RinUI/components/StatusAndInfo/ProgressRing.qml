@@ -1,7 +1,7 @@
     import QtQuick 2.15
     import QtQuick.Controls 2.15
-    import QtQuick.Controls.Basic 2.15 as QQC
-    import Qt5Compat.GraphicalEffects
+    import QtQuick.Controls 2.15 as QQC
+    import QtGraphicalEffects 1.15
     import "../../themes"
     import "../../components"
 

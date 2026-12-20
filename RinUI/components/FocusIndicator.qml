@@ -6,11 +6,11 @@ Item {
     anchors.fill: parent
     z: 9999
 
-    required property Item control
+    property Item control: null
     property real radius: Theme.currentTheme.appearance.buttonRadius
     property bool keyboardFocus: false
 
-    visible: keyboardFocus || (control.visualFocus &&
+    visible: keyboardFocus || (control !== null && control.visualFocus &&
         (control.focusReason === Qt.TabFocusReason ||
          control.focusReason === Qt.BacktabFocusReason))
 

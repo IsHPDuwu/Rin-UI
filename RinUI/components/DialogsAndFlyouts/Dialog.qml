@@ -1,7 +1,6 @@
 import QtQuick 2.15
 import QtQuick.Controls 2.15 as QQC2
-import QtQuick.Layouts 2.15
-import QtQuick.Effects
+import QtQuick.Layouts 1.15
 import "../../themes"
 import "../../components"
 
@@ -19,9 +18,12 @@ QQC2.Dialog {
     bottomPadding: 24
     implicitWidth: Math.min(
         Math.max(Utils.dialogMinimumWidth, Math.min(implicitContentWidth + 48, Utils.dialogMaximumWidth)),
-        Math.max(0, QQC2.Overlay.overlay.width - 16)
+        Math.max(0, (QQC2.Overlay.overlay ? QQC2.Overlay.overlay.width : Utils.dialogMaximumWidth) - 16)
     )
-    implicitHeight: Math.min(implicitContentHeight + topPadding + bottomPadding + footer.implicitHeight, Math.max(0, QQC2.Overlay.overlay.height - 16))
+    implicitHeight: Math.min(
+        implicitContentHeight + topPadding + bottomPadding + footer.implicitHeight,
+        Math.max(0, (QQC2.Overlay.overlay ? QQC2.Overlay.overlay.height : 600) - 16)
+    )
 
     contentItem: ColumnLayout {
         spacing: 12

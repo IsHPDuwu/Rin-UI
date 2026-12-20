@@ -1,5 +1,5 @@
 import QtQuick 2.15
-import QtQuick.Controls.Basic 2.15
+import QtQuick.Controls 2.15
 import "../themes"
 import "../components"
 import "ListAndCollections" as Collections
@@ -65,7 +65,6 @@ Popup {
         id: listView
         clip: true
         focus: true
-        focusPolicy: Qt.StrongFocus
         textRole: contextMenu.textRole
         anchors.fill: parent  // 清除边距
         anchors.topMargin: consts.listInset

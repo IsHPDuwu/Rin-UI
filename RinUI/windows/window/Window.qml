@@ -1,10 +1,11 @@
 import QtQuick 2.15
 import QtQuick.Window 2.15
 import QtQuick.Controls 2.15
-import QtQuick.Layouts 2.15
+import QtQuick.Layouts 1.15
 import "../../windows"
 import "../../themes"
 import "../../utils"
+import "../../components"
 
 Window {
     id: baseWindow
@@ -68,6 +69,7 @@ Window {
     property alias minimizeVisible: titleBar.minimizeVisible
     property alias maximizeVisible: titleBar.maximizeVisible
     property alias closeVisible: titleBar.closeVisible
+    property var icon: ""
     property bool isRinUIWindow: true
 
     // 布局
@@ -111,7 +113,7 @@ Window {
         maximizeEnabled: baseWindow.maximizeEnabled
     }
 
-    Rectangle {
+    RoundedRectangle {
         id: background
         anchors.fill: parent
         color: Utils.backdropEnabled ? "transparent" : Theme.currentTheme.colors.backgroundColor

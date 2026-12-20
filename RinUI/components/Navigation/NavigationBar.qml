@@ -1,5 +1,4 @@
 import QtQuick 2.15
-import QtQuick.Effects
 import QtQuick.Controls 2.15
 import "../../components"
 import "../../themes"

@@ -1,7 +1,7 @@
 import QtQuick 2.15
 import QtQuick.Window 2.15
 import QtQuick.Controls 2.15
-import QtQuick.Layouts 2.15
+import QtQuick.Layouts 1.15
 import "../themes"
 import "../windows"
 import "../components"
@@ -33,14 +33,13 @@ ApplicationWindow {
             | Qt.CustomizeWindowHint
             | Qt.WindowTitleHint
             | Qt.WindowSystemMenuHint
-            | Qt.ExpandedClientAreaHint
-            | Qt.NoTitleBarBackgroundHint)
+            | expandedClientAreaHint
+            | noTitleBarBackgroundHint)
         : (Qt.Window | Qt.FramelessWindowHint))
         | Qt.WindowMinimizeButtonHint
         | Qt.WindowMaximizeButtonHint
         | Qt.WindowCloseButtonHint
     color: useNativeMacFrame ? Theme.currentTheme.colors.backgroundColor : "transparent"
-    topPadding: 0
     
     Component.onCompleted: {
         if (baseWindow.isWindows) {
@@ -132,7 +131,7 @@ ApplicationWindow {
 
 
     // 背景样式
-    background: Rectangle {
+    background: RoundedRectangle {
         id: background
         anchors.fill: parent
         color: Utils.backdropEnabled ? "transparent" : Theme.currentTheme.colors.backgroundColor
