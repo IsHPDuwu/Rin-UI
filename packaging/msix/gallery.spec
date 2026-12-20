@@ -2,11 +2,11 @@
 
 from pathlib import Path
 
-import PySide6
+import PySide2
 
 
 ROOT = Path(SPECPATH).resolve().parent.parent
-PYSIDE6_DIR = Path(PySide6.__file__).resolve().parent
+PYSIDE2_DIR = Path(PySide2.__file__).resolve().parent
 
 
 def _is_external_system_binary(entry):
@@ -14,9 +14,10 @@ def _is_external_system_binary(entry):
     if name == "ucrtbase.dll" or name.startswith("api-ms-win-"):
         return True
     if name.startswith("icu") and name.endswith(".dll"):
-        # PySide6 6.10 uses the ICU shipped by Windows. Do not pick up
-        # unrelated ICU builds from the build machine's PATH.
-        return not (PYSIDE6_DIR / Path(entry[0]).name).exists()
+        # Do not pick up unrelated ICU builds from the build machine's PATH.
+        return not (PYSIDE2_DIR / Path(entry[0]).name).exists() and not (
+            PYSIDE2_DIR / "Qt" / "bin" / Path(entry[0]).name
+        ).exists()
     return False
 
 

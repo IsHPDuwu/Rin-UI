@@ -9,11 +9,11 @@ dynamic = ["version"]
 authors = [
   {email = "lintu233_qwq@icloud.com", name = "RinLit"}
 ]
-description = "A Fluent Design-like UI library for Qt Quick (QML) based on PySide6"
+description = "A Fluent Design-like UI library for Qt Quick (QML) based on PySide2"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.8,<3.11"
 dependencies = [
-  "PySide6>=6.9.3",
+  "PySide2>=5.15.2",
   "darkdetect~=0.8.0",
   "pywin32 ; sys_platform == 'win32'"
 ]
@@ -44,13 +44,13 @@ hook-dirs = "RinUI.hooks:get_hook_dirs"
 
 [project.optional-dependencies]
 dev = [
-  "pre-commit>=4.0.0",
+  "pre-commit>=3.5.0",
   "ruff>=0.14.0"
 ]
 
 [tool.ruff]
 line-length = 88
-target-version = "py39"
+target-version = "py38"
 
 [tool.ruff.format]
 indent-style = "space"
