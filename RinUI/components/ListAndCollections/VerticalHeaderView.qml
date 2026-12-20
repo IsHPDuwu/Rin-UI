@@ -1,11 +1,11 @@
-import QtQuick
-import QtQuick.Controls
+import QtQuick 2.15
+import QtQuick.Controls 2.15
 import "../../themes"
 import "../../components"
 
 VerticalHeaderView {
     id: root
-    acceptedButtons: Qt.NoButton
+    interactive: false
 
     clip: true
 

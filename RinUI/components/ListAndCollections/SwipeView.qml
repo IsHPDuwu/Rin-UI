@@ -1,5 +1,5 @@
-import QtQuick
-import QtQuick.Controls
+import QtQuick 2.15
+import QtQuick.Controls 2.15
 import "../../components"
 import "../../themes"
 
@@ -13,8 +13,8 @@ Item {
     property alias count: view.count
     property alias interactive: view.interactive
     property alias orientation: view.orientation
-    property alias horizontal: view.horizontal
-    property alias vertical: view.vertical
+    readonly property bool horizontal: view.orientation === Qt.Horizontal
+    readonly property bool vertical: view.orientation === Qt.Vertical
 
     property bool carel: true  //carel显示
 
@@ -32,11 +32,15 @@ Item {
         clip: true
     }
 
+    HoverHandler {
+        id: rootHover
+    }
+
     Item {
         id: horizontalBtn
         anchors.fill: parent
         anchors.margins: 1
-        visible: parent.hovered
+        visible: rootHover.hovered
 
         ToolButton {
             anchors {

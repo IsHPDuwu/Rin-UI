@@ -1,5 +1,5 @@
 import QtQuick 2.15
-import QtQuick.Controls.Basic 2.15
+import QtQuick.Controls 2.15
 import "../../themes"
 import "../../components"
 
@@ -25,7 +25,7 @@ Frame {
     // topPadding: 0
     // bottomPadding: 0
 
-    background: Rectangle {
+    background: RoundedRectangle {
         id: background
         anchors.fill: parent
         radius: Theme.currentTheme.appearance.smallRadius

@@ -1,12 +1,12 @@
-import QtQuick
-import QtQuick.Controls.Basic
-import QtQuick.Layouts
+import QtQuick 2.15
+import QtQuick.Controls 2.15
+import QtQuick.Layouts 1.15
 import "../../themes"
 import "../../components"
 
 ListView {
     id: root
-    focusPolicy: Qt.StrongFocus
+    activeFocusOnTab: true
     property string textRole: ""  // 文字role
 
     property bool keyboardNavigation: false
