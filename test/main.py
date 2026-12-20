@@ -3,10 +3,10 @@
 
 import sys
 
-from PySide6.QtCore import Qt, QUrl
-from PySide6.QtGui import QGuiApplication
-from PySide6.QtQml import QQmlApplicationEngine
-from PySide6.QtWidgets import QApplication
+from PySide2.QtCore import Qt, QUrl
+from PySide2.QtGui import QGuiApplication
+from PySide2.QtQml import QQmlApplicationEngine
+from PySide2.QtWidgets import QApplication
 from RinUI import RinUIWindow
 
 if __name__ == '__main__':
@@ -20,4 +20,4 @@ if __name__ == '__main__':
     # print(window2.engine)
     # print(window3.engine)
 
-    app.exec()
+    app.exec_()

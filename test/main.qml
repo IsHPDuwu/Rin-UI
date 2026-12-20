@@ -1,9 +1,9 @@
-import QtQuick
-import QtQuick.Controls
-import QtQuick.Layouts
-import QtQuick.Window as QQW
-import Qt5Compat.GraphicalEffects
-import RinUI
+import QtQuick 2.15
+import QtQuick.Controls 2.15
+import QtQuick.Layouts 1.15
+import QtQuick.Window 2.15 as QQW
+import QtGraphicalEffects 1.15
+import RinUI 1.0
 
 QQW.Window {
     id: window
@@ -104,10 +104,10 @@ QQW.Window {
                             start: Qt.point(0, 0)
                             end: Qt.point(width, height)
                             gradient: Gradient {
-                                GradientStop { position: 0; color: Qt.alpha("#ffffff", 0.9) }
-                                GradientStop { position: 0.5; color: Qt.alpha("#ffffff", 0) }
-                                GradientStop { position: 0.6; color: Qt.alpha("#ffffff", 0) }
-                                GradientStop { position: 1; color: Qt.alpha("#ffffff", 0.9) }
+                                GradientStop { position: 0; color: Utils.alpha("#ffffff", 0.9) }
+                                GradientStop { position: 0.5; color: Utils.alpha("#ffffff", 0) }
+                                GradientStop { position: 0.6; color: Utils.alpha("#ffffff", 0) }
+                                GradientStop { position: 1; color: Utils.alpha("#ffffff", 0.9) }
                             }
                         }
                     }
@@ -133,7 +133,7 @@ QQW.Window {
                     radius: background.radius
                     color: "transparent"
                     border.width: 1.5
-                    border.color: Qt.alpha("#ffffff", 0.6)
+                    border.color: Utils.alpha("#ffffff", 0.6)
                     z: 1
                 }
 
@@ -141,7 +141,7 @@ QQW.Window {
                     id: background
                     anchors.fill: parent
                     radius: height * 0.22
-                    color: Qt.alpha(index % 2 ? "#FBFAFF" : "#1E1D22", index % 2 ? 0.7 : 0.65)
+                    color: Utils.alpha(index % 2 ? "#FBFAFF" : "#1E1D22", index % 2 ? 0.7 : 0.65)
                     opacity: window.contentOpacity
                 }
 
@@ -157,7 +157,7 @@ QQW.Window {
                         Layout.preferredWidth: 44
                         Layout.preferredHeight: 44
                         radius: 12
-                        color: Qt.alpha("#4099b2", 0.9)
+                        color: Utils.alpha("#4099b2", 0.9)
                         layer.enabled: window.childLayers
                     }
 
@@ -187,7 +187,7 @@ QQW.Window {
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         height: controls.implicitHeight + 32
-        color: Qt.alpha("#202020", 0.72)
+        color: Utils.alpha("#202020", 0.72)
         z: 1000
     }
 
