@@ -81,13 +81,13 @@ pip install RinUI
 
 在你的 QML 文件中导入 RinUI：
 ```qmllang
-import RinUI
+import RinUI 1.0
 ```
 然后即可在项目中运行 QML 文件：
 ```python
 import sys
 from RinUI import *
-from PySide6.QtWidgets import QApplication
+from PySide2.QtWidgets import QApplication
 
 if __name__ == '__main__':
     app = QApplication(sys.argv)
@@ -111,7 +111,7 @@ python gallery.py
 
 ## 🙌 致谢
 ### 资源
-- [PySide6 & Qt Quick](https://www.qt.io/)
+- [PySide2 & Qt Quick](https://www.qt.io/)
 - [Fluent Design System](https://fluent2.microsoft.design/)
 - [Fluent UI System Icons](https://github.com/microsoft/fluentui-system-icons/)
 - [WinUI 3 Gallery](https://github.com/microsoft/WinUI-Gallery)
